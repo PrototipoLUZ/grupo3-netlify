@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Conversor de Unidades — Grupo 3</title>
+  <style>
+    :root {
+      --bg: #0f1117;
+      --surface: #1a1d27;
+      --border: #2a2d3e;
+      --accent: #00ad9f;
+      --accent2: #7c3aed;
+      --text: #e8eaf0;
+      --muted: #6b7280;
+      --white: #ffffff;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Segoe UI', system-ui, sans-serif;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    header {
+      border-bottom: 1px solid var(--border);
+      padding: 1.2rem 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .logo {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--accent);
+      letter-spacing: -0.02em;
+    }
+
+    .badge {
+      font-size: 0.7rem;
+      background: var(--accent2);
+      color: white;
+      padding: 0.2rem 0.6rem;
+      border-radius: 99px;
+      font-weight: 600;
+    }
+
+    main {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 4rem 1.5rem 2rem;
+    }
+
+    .hero-label {
+      font-size: 0.75rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 1rem;
+      font-weight: 600;
+    }
+
+    h1 {
+      font-size: clamp(2rem, 5vw, 3.2rem);
+      font-weight: 800;
+      line-height: 1.1;
+      text-align: center;
+      letter-spacing: -0.03em;
+      margin-bottom: 0.8rem;
+    }
+
+    h1 span {
+      background: linear-gradient(90deg, var(--accent), var(--accent2));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .subtitle {
+      color: var(--muted);
+      text-align: center;
+      font-size: 1rem;
+      max-width: 400px;
+      line-height: 1.6;
+      margin-bottom: 3rem;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 2rem;
+      width: 100%;
+      max-width: 480px;
+    }
+
+    .tabs {
+      display: flex;
+      gap: 0.5rem;
+      margin-bottom: 2rem;
+      background: var(--bg);
+      padding: 0.3rem;
+      border-radius: 10px;
+    }
+
+    .tab {
+      flex: 1;
+      background: none;
+      border: none;
+      color: var(--muted);
+      padding: 0.5rem;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 0.85rem;
+      font-weight: 500;
+      transition: all 0.15s;
+    }
+
+    .tab.active {
+      background: var(--surface);
+      color: var(--white);
+      box-shadow: 0 1px 3px rgba(0,0,0,0.4);
+    }
+
+    .row {
+      display: flex;
+      gap: 1rem;
+      align-items: flex-end;
+      margin-bottom: 1.2rem;
+    }
+
+    .field {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+    }
+
+    label {
+      font-size: 0.78rem;
+      color: var(--muted);
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+
+    input[type="number"], select {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      color: var(--text);
+      padding: 0.7rem 0.9rem;
+      font-size: 1rem;
+      width: 100%;
+      outline: none;
+      transition: border-color 0.15s;
+      -webkit-appearance: none;
+    }
+
+    input[type="number"]:focus, select:focus {
+      border-color: var(--accent);
+    }
+
+    select option { background: var(--surface); }
+
+    .swap-btn {
+      background: var(--border);
+      border: none;
+      color: var(--text);
+      border-radius: 8px;
+      width: 40px;
+      height: 40px;
+      cursor: pointer;
+      font-size: 1.1rem;
+      transition: background 0.15s;
+      flex-shrink: 0;
+      margin-bottom: 0;
+      align-self: flex-end;
+    }
+
+    .swap-btn:hover { background: var(--accent); color: var(--bg); }
+
+    .result-box {
+      background: var(--bg);
+      border: 1px solid var(--accent);
+      border-radius: 10px;
+      padding: 1.2rem 1.4rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 0.5rem;
+    }
+
+    .result-value {
+      font-size: 1.6rem;
+      font-weight: 800;
+      color: var(--accent);
+    }
+
+    .result-unit {
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .copy-btn {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      border-radius: 6px;
+      padding: 0.3rem 0.7rem;
+      cursor: pointer;
+      font-size: 0.78rem;
+      transition: all 0.15s;
+    }
+
+    .copy-btn:hover { border-color: var(--accent); color: var(--accent); }
+
+    .formula {
+      font-size: 0.75rem;
+      color: var(--muted);
+      text-align: center;
+      margin-top: 1rem;
+      font-style: italic;
+    }
+
+    footer {
+      text-align: center;
+      padding: 1.5rem;
+      font-size: 0.75rem;
+      color: var(--muted);
+      border-top: 1px solid var(--border);
+    }
+
+    footer a { color: var(--accent); text-decoration: none; }
+
+    .panel { display: none; }
+    .panel.active { display: block; }
+
+    @media (max-width: 500px) {
+      .row { flex-direction: column; }
+      .swap-btn { width: 100%; height: 36px; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <span class="logo">⚡ ConvertApp</span>
+  <span class="badge">Grupo 3 · Netlify</span>
+</header>
+
+<main>
+  <p class="hero-label">Herramienta de conversión</p>
+  <h1>Convierte <span>al instante</span></h1>
+  <p class="subtitle">Temperatura, longitud y peso. Sin recargar la página, sin esperas.</p>
+
+  <div class="card">
+    <div class="tabs">
+      <button class="tab active" onclick="switchTab('temp', this)">🌡 Temperatura</button>
+      <button class="tab" onclick="switchTab('length', this)">📏 Longitud</button>
+      <button class="tab" onclick="switchTab('weight', this)">⚖️ Peso</button>
+    </div>
+
+    <!-- Temperatura -->
+    <div id="panel-temp" class="panel active">
+      <div class="row">
+        <div class="field">
+          <label>Valor</label>
+          <input type="number" id="t-val" value="100" oninput="convertTemp()" />
+        </div>
+        <div class="field">
+          <label>De</label>
+          <select id="t-from" onchange="convertTemp()">
+            <option value="C">Celsius (°C)</option>
+            <option value="F">Fahrenheit (°F)</option>
+            <option value="K">Kelvin (K)</option>
+          </select>
+        </div>
+        <button class="swap-btn" onclick="swapUnits('t-from','t-to',convertTemp)">⇄</button>
+        <div class="field">
+          <label>A</label>
+          <select id="t-to" onchange="convertTemp()">
+            <option value="F">Fahrenheit (°F)</option>
+            <option value="C">Celsius (°C)</option>
+            <option value="K">Kelvin (K)</option>
+          </select>
+        </div>
+      </div>
+      <div class="result-box">
+        <span class="result-value" id="t-result">212</span>
+        <span class="result-unit" id="t-unit">°F</span>
+        <button class="copy-btn" onclick="copyResult('t-result')">Copiar</button>
+      </div>
+      <p class="formula" id="t-formula">°C × 9/5 + 32 = °F</p>
+    </div>
+
+    <!-- Longitud -->
+    <div id="panel-length" class="panel">
+      <div class="row">
+        <div class="field">
+          <label>Valor</label>
+          <input type="number" id="l-val" value="1" oninput="convertLength()" />
+        </div>
+        <div class="field">
+          <label>De</label>
+          <select id="l-from" onchange="convertLength()">
+            <option value="m">Metro (m)</option>
+            <option value="km">Kilómetro (km)</option>
+            <option value="cm">Centímetro (cm)</option>
+            <option value="mm">Milímetro (mm)</option>
+            <option value="mi">Milla (mi)</option>
+            <option value="ft">Pie (ft)</option>
+            <option value="in">Pulgada (in)</option>
+          </select>
+        </div>
+        <button class="swap-btn" onclick="swapUnits('l-from','l-to',convertLength)">⇄</button>
+        <div class="field">
+          <label>A</label>
+          <select id="l-to" onchange="convertLength()">
+            <option value="km">Kilómetro (km)</option>
+            <option value="m">Metro (m)</option>
+            <option value="cm">Centímetro (cm)</option>
+            <option value="mm">Milímetro (mm)</option>
+            <option value="mi">Milla (mi)</option>
+            <option value="ft">Pie (ft)</option>
+            <option value="in">Pulgada (in)</option>
+          </select>
+        </div>
+      </div>
+      <div class="result-box">
+        <span class="result-value" id="l-result">0.001</span>
+        <span class="result-unit" id="l-unit">km</span>
+        <button class="copy-btn" onclick="copyResult('l-result')">Copiar</button>
+      </div>
+      <p class="formula" id="l-formula">1 m = 0.001 km</p>
+    </div>
+
+    <!-- Peso -->
+    <div id="panel-weight" class="panel">
+      <div class="row">
+        <div class="field">
+          <label>Valor</label>
+          <input type="number" id="w-val" value="1" oninput="convertWeight()" />
+        </div>
+        <div class="field">
+          <label>De</label>
+          <select id="w-from" onchange="convertWeight()">
+            <option value="kg">Kilogramo (kg)</option>
+            <option value="g">Gramo (g)</option>
+            <option value="lb">Libra (lb)</option>
+            <option value="oz">Onza (oz)</option>
+            <option value="t">Tonelada (t)</option>
+          </select>
+        </div>
+        <button class="swap-btn" onclick="swapUnits('w-from','w-to',convertWeight)">⇄</button>
+        <div class="field">
+          <label>A</label>
+          <select id="w-to" onchange="convertWeight()">
+            <option value="lb">Libra (lb)</option>
+            <option value="kg">Kilogramo (kg)</option>
+            <option value="g">Gramo (g)</option>
+            <option value="oz">Onza (oz)</option>
+            <option value="t">Tonelada (t)</option>
+          </select>
+        </div>
+      </div>
+      <div class="result-box">
+        <span class="result-value" id="w-result">2.2046</span>
+        <span class="result-unit" id="w-unit">lb</span>
+        <button class="copy-btn" onclick="copyResult('w-result')">Copiar</button>
+      </div>
+      <p class="formula" id="w-formula">1 kg = 2.2046 lb</p>
+    </div>
+  </div>
+</main>
+
+<footer>
+  Desplegado con <a href="https://netlify.com" target="_blank">Netlify</a> —
+  Grupo 3 · Universidad · Tarea H5
+</footer>
+
+<script>
+  // ——— Tab switch ———
+  function switchTab(name, btn) {
+    document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+    document.getElementById('panel-' + name).classList.add('active');
+    btn.classList.add('active');
+    if (name === 'temp') convertTemp();
+    if (name === 'length') convertLength();
+    if (name === 'weight') convertWeight();
+  }
+
+  // ——— Swap units ———
+  function swapUnits(fromId, toId, fn) {
+    const a = document.getElementById(fromId);
+    const b = document.getElementById(toId);
+    const tmp = a.value;
+    a.value = b.value;
+    b.value = tmp;
+    fn();
+  }
+
+  // ——— Copy ———
+  function copyResult(id) {
+    const val = document.getElementById(id).textContent;
+    navigator.clipboard.writeText(val).catch(() => {});
+  }
+
+  // ——— Temperature ———
+  const TEMP_FORMULAS = {
+    'C-F': ['°C × 9/5 + 32 = °F', v => v * 9/5 + 32],
+    'C-K': ['°C + 273.15 = K',    v => v + 273.15],
+    'F-C': ['(°F − 32) × 5/9 = °C', v => (v - 32) * 5/9],
+    'F-K': ['(°F − 32) × 5/9 + 273.15 = K', v => (v - 32) * 5/9 + 273.15],
+    'K-C': ['K − 273.15 = °C', v => v - 273.15],
+    'K-F': ['(K − 273.15) × 9/5 + 32 = °F', v => (v - 273.15) * 9/5 + 32],
+    'C-C': ['Sin conversión', v => v],
+    'F-F': ['Sin conversión', v => v],
+    'K-K': ['Sin conversión', v => v],
+  };
+  function convertTemp() {
+    const val = parseFloat(document.getElementById('t-val').value) || 0;
+    const from = document.getElementById('t-from').value;
+    const to = document.getElementById('t-to').value;
+    const key = from + '-' + to;
+    const [formula, fn] = TEMP_FORMULAS[key] || ['', v => v];
+    const res = fn(val);
+    document.getElementById('t-result').textContent = +res.toFixed(6);
+    document.getElementById('t-unit').textContent = to === 'K' ? 'K' : `°${to}`;
+    document.getElementById('t-formula').textContent = formula;
+  }
+
+  // ——— Length (to meters first) ———
+  const LEN_TO_M = { m:1, km:1000, cm:0.01, mm:0.001, mi:1609.344, ft:0.3048, in:0.0254 };
+  function convertLength() {
+    const val = parseFloat(document.getElementById('l-val').value) || 0;
+    const from = document.getElementById('l-from').value;
+    const to = document.getElementById('l-to').value;
+    const res = val * LEN_TO_M[from] / LEN_TO_M[to];
+    document.getElementById('l-result').textContent = +res.toFixed(8);
+    document.getElementById('l-unit').textContent = to;
+    document.getElementById('l-formula').textContent =
+      `1 ${from} = ${+(LEN_TO_M[from] / LEN_TO_M[to]).toFixed(8)} ${to}`;
+  }
+
+  // ——— Weight (to kg first) ———
+  const WGT_TO_KG = { kg:1, g:0.001, lb:0.453592, oz:0.0283495, t:1000 };
+  function convertWeight() {
+    const val = parseFloat(document.getElementById('w-val').value) || 0;
+    const from = document.getElementById('w-from').value;
+    const to = document.getElementById('w-to').value;
+    const res = val * WGT_TO_KG[from] / WGT_TO_KG[to];
+    document.getElementById('w-result').textContent = +res.toFixed(8);
+    document.getElementById('w-unit').textContent = to;
+    document.getElementById('w-formula').textContent =
+      `1 ${from} = ${+(WGT_TO_KG[from] / WGT_TO_KG[to]).toFixed(8)} ${to}`;
+  }
+
+  // Init
+  convertTemp();
+  convertLength();
+  convertWeight();
+</script>
+</body>
+</html>
