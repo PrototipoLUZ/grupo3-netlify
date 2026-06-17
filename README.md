@@ -2,7 +2,7 @@
 
 **Aplicación web de conversión de unidades** desplegada en **Netlify**.
 
-🔗 **URL en producción:** `https://[tu-subdominio].netlify.app`
+🔗 **URL en producción:** https://grupo3-netlify.netlify.app
 
 ---
 
@@ -19,121 +19,102 @@ Funciona completamente en el navegador (HTML + CSS + JS puro), sin dependencias 
 
 ## Tecnologías usadas
 
-| Tecnología | Versión | Propósito |
-|---|---|---|
-| HTML5 | — | Estructura |
-| CSS3 | — | Estilos y diseño responsivo |
-| JavaScript (ES6+) | — | Lógica de conversión |
-| Netlify | Plan gratuito | Hosting y despliegue continuo |
+| Tecnología | Propósito |
+|---|---|
+| HTML5 | Estructura |
+| CSS3 | Estilos y diseño responsivo |
+| JavaScript ES6+ | Lógica de conversión |
+| Netlify (plan gratuito) | Hosting y despliegue continuo |
 
 ---
 
 ## Estructura del proyecto
 
 ```
-netlify-app/
-├── index.html       # Aplicación principal
+grupo3-netlify/
+├── index.html       # Aplicación principal (HTML + CSS + JS)
 ├── netlify.toml     # Configuración de Netlify (headers, redirects)
 └── README.md        # Este archivo
 ```
 
 ---
 
-## Cómo desplegar en Netlify (paso a paso)
+## Cómo desplegar en Netlify paso a paso
 
-### Opción A — Arrastrar y soltar (más simple)
-
-1. Ve a [app.netlify.com](https://app.netlify.com) e inicia sesión
-2. En el dashboard, busca la sección **"Sites"**
-3. Arrastra la carpeta del proyecto al área indicada
-4. ¡Listo! Netlify genera una URL automáticamente
-
-### Opción B — Conectando con GitHub (recomendada)
-
-#### Requisitos previos
+### Requisitos previos
 - Cuenta en [GitHub](https://github.com)
 - Cuenta en [Netlify](https://netlify.com)
-- Git instalado en tu computadora
+- Git instalado en tu computadora ([descargar aquí](https://git-scm.com))
 
-#### Pasos
-
-**1. Clonar o inicializar el repositorio**
+### Paso 1 — Clonar el repositorio
 ```bash
-git init
-git add .
-git commit -m "feat: aplicación de conversión de unidades"
-git branch -M main
-git remote add origin https://github.com/TU-USUARIO/TU-REPO.git
-git push -u origin main
+git clone https://github.com/PrototipoLUZ/grupo3-netlify.git
+cd grupo3-netlify
 ```
 
-**2. Conectar en Netlify**
-1. Inicia sesión en [app.netlify.com](https://app.netlify.com)
+### Paso 2 — (Opcional) Hacer cambios y subirlos
+```bash
+git add .
+git commit -m "descripción del cambio"
+git push origin main
+```
+
+### Paso 3 — Conectar con Netlify
+1. Ir a [app.netlify.com](https://app.netlify.com)
 2. Clic en **"Add new site"** → **"Import an existing project"**
-3. Elige **"Deploy with GitHub"**
-4. Autoriza el acceso a tu cuenta de GitHub
-5. Busca y selecciona tu repositorio
-6. Configura el build:
-   - **Branch to deploy:** `main`
-   - **Build command:** *(dejar vacío — no hay build)*
-   - **Publish directory:** `.` *(punto — carpeta raíz)*
-7. Clic en **"Deploy site"**
+3. Seleccionar **"Deploy with GitHub"**
+4. Buscar y seleccionar el repositorio `grupo3-netlify`
 
-**3. Esperar el despliegue**
-- Netlify despliega en ~30 segundos
-- Recibirás una URL del tipo `https://amazing-name-123.netlify.app`
+### Paso 4 — Configurar el build
+| Campo | Valor |
+|---|---|
+| Branch to deploy | `main` |
+| Base directory | *(vacío)* |
+| Build command | *(vacío)* |
+| Publish directory | `.` |
 
-**4. (Opcional) Cambiar el nombre del subdominio**
-1. Ve a **Site configuration** → **Site information**
-2. Clic en **"Change site name"**
-3. Escribe el nombre deseado (ej: `grupo3-conversor`)
-4. La URL será `https://grupo3-conversor.netlify.app`
+### Paso 5 — Desplegar
+- Clic en **"Deploy site"**
+- Esperar ~10 segundos
+- Netlify genera la URL automáticamente
 
 ---
 
 ## Variables de entorno
 
-Este proyecto no requiere variables de entorno (es un sitio estático puro).
-
-Si en el futuro se agrega backend, se configurarían así en Netlify:
-```
-Site configuration → Environment variables → Add variable
-```
+Este proyecto **no requiere variables de entorno** — es un sitio estático puro.
 
 ---
 
 ## Despliegue continuo (CI/CD)
 
-Una vez conectado con GitHub, **cada `git push` a `main` dispara un nuevo despliegue automático** en Netlify. No se requiere ninguna acción manual adicional.
+Cada `git push` a la rama `main` dispara un nuevo despliegue automático en Netlify.
 
 ```bash
-# Flujo de trabajo normal después de la configuración inicial:
+# Flujo de trabajo normal:
 git add .
-git commit -m "fix: mejora en la fórmula de temperatura"
+git commit -m "feat: nueva funcionalidad"
 git push  # ← Netlify detecta el push y despliega automáticamente
 ```
 
 ---
 
-## Archivo netlify.toml
-
-El archivo `netlify.toml` en la raíz del proyecto configura:
-- `publish = "."` → la carpeta raíz como directorio publicado
-- Headers de seguridad (X-Frame-Options, XSS-Protection, etc.)
-- Redirect comodín para SPA (por si se expande a una SPA en el futuro)
-
----
-
-## Commits del proyecto
+## Historial de commits
 
 | Commit | Descripción |
 |---|---|
-| `init: estructura base del proyecto` | Archivos iniciales |
-| `feat: conversor de temperatura` | Primera funcionalidad |
-| `feat: conversor de longitud y peso` | Añade más conversiones |
-| `style: diseño oscuro y responsivo` | Mejoras visuales |
-| `config: netlify.toml con headers de seguridad` | Configuración Netlify |
-| `docs: README con instrucciones de despliegue` | Documentación |
+| `8a96a29` | `init: estructura base del proyecto` |
+| `663f2ea` | `config: netlify.toml con headers de seguridad` |
+| `e934842` | `docs: README con instrucciones de despliegue` |
+
+---
+
+## Archivo netlify.toml
+
+Configura el comportamiento del sitio en Netlify:
+- `publish = "."` → sirve la carpeta raíz
+- Headers de seguridad (X-Frame-Options, XSS-Protection)
+- Redirect comodín para compatibilidad SPA
 
 ---
 
@@ -147,8 +128,9 @@ El archivo `netlify.toml` en la raíz del proyecto configura:
 
 ---
 
-## Recursos útiles
+## Referencias útiles
 
 - [Documentación oficial de Netlify](https://docs.netlify.com)
-- [Netlify — Plan gratuito (límites)](https://www.netlify.com/pricing/)
-- [Repositorio GitHub del proyecto](https://github.com/TU-USUARIO/TU-REPO)
+- [Límites del plan gratuito de Netlify](https://www.netlify.com/pricing/)
+- [Repositorio en GitHub](https://github.com/PrototipoLUZ/grupo3-netlify)
+- [Sitio en producción](https://grupo3-netlify.netlify.app)
