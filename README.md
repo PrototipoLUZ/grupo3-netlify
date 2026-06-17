@@ -120,11 +120,11 @@ Configura el comportamiento del sitio en Netlify:
 
 ## Integrantes — Grupo 3
 
-| Persona | Rol |
+| integrante | Rol |
 |---|---|
-| Persona A | Despliegue técnico, código fuente y README |
-| Persona B | Informe técnico (PDF, mín. 8 páginas) |
-| Persona C | Guía de despliegue y diapositivas |
+| Julio A. Argollo A. | Despliegue técnico, código fuente y README |
+| Carlos B. Quispe T. | Informe técnico |
+| Eber D. Mamani A. | Guía de despliegue y diapositivas |
 
 ---
 
